@@ -1,0 +1,35 @@
+package me.zombieman.nightvisionplus.listeners;
+
+import me.zombieman.nightvisionplus.NightVisionPlus;
+import me.zombieman.nightvisionplus.data.PlayerData;
+import me.zombieman.nightvisionplus.effects.PlayerEffects;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerItemConsumeEvent;
+
+import java.util.UUID;
+
+public class MilkConsumeEvent implements Listener {
+    private final NightVisionPlus plugin;
+
+    public MilkConsumeEvent(NightVisionPlus plugin) {
+        this.plugin = plugin;
+        this.plugin.getServer().getPluginManager().registerEvents(this, plugin);
+    }
+
+    @EventHandler
+    public void onMilkConsume(PlayerItemConsumeEvent event) {
+        if (!event.getItem().getType().name().equals("MILK_BUCKET")) return;
+
+        Player player = event.getPlayer();
+        UUID uuid = player.getUniqueId();
+        FileConfiguration playerDataConfig = PlayerData.getPlayerDataConfig(plugin, uuid);
+        boolean wantsEnable = playerDataConfig.getBoolean("nightVision.player." + uuid + ".nvp", false);
+        if (!wantsEnable) return;
+
+        // Folia-safe
+        player.getScheduler().runDelayed(plugin, task -> PlayerEffects.pEffect(plugin, player, true), null, 1L);
+    }
+}

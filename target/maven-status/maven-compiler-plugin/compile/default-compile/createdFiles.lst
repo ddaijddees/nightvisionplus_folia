@@ -1,0 +1,13 @@
+me\zombieman\nightvisionplus\listeners\DeathListener.class
+me\zombieman\nightvisionplus\placeholders\NightVisionPlaceholder.class
+me\zombieman\nightvisionplus\utils\ColorUtils.class
+me\zombieman\nightvisionplus\listeners\PlayerListener.class
+me\zombieman\nightvisionplus\listeners\JoinListener.class
+me\zombieman\nightvisionplus\commands\NightVisionCommand.class
+me\zombieman\nightvisionplus\data\PlayerManager.class
+me\zombieman\nightvisionplus\effects\PlayerEffects.class
+me\zombieman\nightvisionplus\listeners\MilkConsumeEvent.class
+me\zombieman\nightvisionplus\commands\MainCommands.class
+me\zombieman\nightvisionplus\data\PlayerData.class
+me\zombieman\nightvisionplus\NightVisionPlus.class
+me\zombieman\nightvisionplus\listeners\IgnoredCommands.class

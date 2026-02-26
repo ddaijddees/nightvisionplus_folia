@@ -1,0 +1,12 @@
+name: NightVisionPlus
+version: '${project.version}'
+main: me.zombieman.nightvisionplus.NightVisionPlus
+api-version: 1.21
+folia-supported: true
+commands:
+  night-vision:
+    aliases:
+      - nv
+  nightvisionplus:
+    aliases:
+      - nvp
